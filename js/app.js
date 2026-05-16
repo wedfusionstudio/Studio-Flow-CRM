@@ -6060,22 +6060,28 @@ window.showProjectDetails = function (projectId, targetTab = null) {
           <!-- RIGHT COLUMN SIDEBAR (START) -->
           <div style="display:flex; flex-direction:column; gap:32px;">
             <!-- FINAL DECISION -->
-            <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(212,175,55,0.15); border-radius:20px; padding:32px; box-shadow: 0 10px 30px rgba(212,175,55,0.05);">
-              <div style="display:flex; align-items:center; gap:12px; margin-bottom:24px;">
-                <i data-lucide="crown" style="width:20px; color:var(--primary);"></i>
-                <h3 style="font-size:16px; font-weight:800; color:#fff; margin:0;">Final Decision</h3>
+            ${(() => {
+              const userRole = localStorage.getItem('userRole') || 'client';
+              if (userRole === 'editor') return '';
+              return `
+              <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(212,175,55,0.15); border-radius:20px; padding:32px; box-shadow: 0 10px 30px rgba(212,175,55,0.05);">
+                <div style="display:flex; align-items:center; gap:12px; margin-bottom:24px;">
+                  <i data-lucide="crown" style="width:20px; color:var(--primary);"></i>
+                  <h3 style="font-size:16px; font-weight:800; color:#fff; margin:0;">Final Decision</h3>
+                </div>
+                
+                <button onclick="window.approveProject('${p.id}')" style="width:100%; background:var(--primary); color:#000; border:none; border-radius:12px; padding:16px; font-size:14px; font-weight:900; margin-bottom:12px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px;">
+                  <i data-lucide="check-circle-2" style="width:18px;"></i> Approve My Film
+                </button>
+                
+                <button onclick="window.requestChanges('${p.id}')" style="width:100%; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:12px; padding:16px; font-size:14px; font-weight:700; margin-bottom:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px;">
+                  <i data-lucide="edit-3" style="width:18px;"></i> Request Changes
+                </button>
+                
+                <div style="font-size:10px; color:rgba(255,255,255,0.3); text-align:center; font-weight:700; letter-spacing:0.5px; text-transform:uppercase;">Approving will finalize this version for export</div>
               </div>
-              
-              <button onclick="window.approveProject('${p.id}')" style="width:100%; background:var(--primary); color:#000; border:none; border-radius:12px; padding:16px; font-size:14px; font-weight:900; margin-bottom:12px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px;">
-                <i data-lucide="check-circle-2" style="width:18px;"></i> Approve My Film
-              </button>
-              
-              <button onclick="window.requestChanges('${p.id}')" style="width:100%; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:12px; padding:16px; font-size:14px; font-weight:700; margin-bottom:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px;">
-                <i data-lucide="edit-3" style="width:18px;"></i> Request Changes
-              </button>
-              
-              <div style="font-size:10px; color:rgba(255,255,255,0.3); text-align:center; font-weight:700; letter-spacing:0.5px; text-transform:uppercase;">Approving will finalize this version for export</div>
-            </div>
+              `;
+            })()}
 
             <!-- FEEDBACK CARD -->
             <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-radius:24px; display:flex; flex-direction:column; height: 650px; overflow:hidden;">
